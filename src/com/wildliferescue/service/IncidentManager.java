@@ -89,10 +89,15 @@ public class IncidentManager {
                                                       Set<Equipment> requiredEquipment,
                                                       Reporter reporter) {
         String id = generateIncidentId();
-        RescueIncident incident = new RescueIncident(id, animal, location, immediateDanger,
-                requiredSkills, requiredEquipment, reporter);
+        RescueIncident incident;
+        try {
+            incident = new RescueIncident(id, animal, location, immediateDanger,
+                    requiredSkills, requiredEquipment, reporter);
+        } catch (InvalidDataException e) {
+            lastIncidentNumber--;   // the report was invalid, so give the ID back
+            throw e;
+        }
         priorityCalculator.assess(incident);
-        incidents.put(id, incident);
         return incident;
     }
 
