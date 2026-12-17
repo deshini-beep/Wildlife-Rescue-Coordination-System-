@@ -1,0 +1,9 @@
+incidentId,animalType,species,animalCount,condition,address,area,environment,immediateDanger,requiredSkills,requiredEquipment,reporterName,reporterPhone,reporterEmail,reporterIsStaff,reportedAt,status,assignedTeamId,completedAt
+INC-0001,BIRD,Pigeon,2,INJURED,"Roof of 45, Galle Road",Colombo 03,ROOFTOP,true,HEIGHT_RESCUE,LADDER;ANIMAL_CARRIER,Nimal Perera,0771112233,nimal.p@gmail.com,false,2026-12-15T09:10:00,COMPLETED,T001,2026-12-15T11:45:00
+INC-0002,MAMMAL,Dog,1,TRAPPED,Storm drain near Viharamahadevi Park,Colombo 07,DRAIN,true,CONFINED_SPACE_RESCUE,ANIMAL_CARRIER,Kamala Silva,0712223344,,false,2026-12-16T14:20:00,IN_PROGRESS,T004,
+INC-0003,REPTILE,Python,1,DISPLACED,"Garden of 12/3, Havelock Road",Colombo 05,RESIDENTIAL,false,,SNAKE_HOOK;ANIMAL_CARRIER,Sunil Jayasuriya,0763334455,sunil.j@yahoo.com,false,2026-12-16T18:05:00,ASSIGNED,T002,
+INC-0004,REPTILE,Water monitor,1,INJURED,Canal behind Beira Lake,Colombo 02,WATERWAY,true,WATER_RESCUE,RESCUE_BOAT;SNAKE_HOOK,Ishara Wijesinghe,0712233445,,true,2026-12-17T07:30:00,PENDING_ASSIGNMENT,,
+INC-0005,BIRD,Owlet,1,ABANDONED,Under a tree near the playground,Colombo 07,PARK,false,,CATCH_NET,Malini Fonseka,0754445566,,false,2026-12-17T08:15:00,REPORTED,,
+INC-0006,MAMMAL,Kitten,3,ABANDONED,Building site on Duplication Road,Colombo 03,CONSTRUCTION_SITE,false,,ANIMAL_CARRIER,Ravi Kumar,0775556677,ravi.k@gmail.com,false,2026-12-17T09:40:00,REPORTED,,
+INC-0007,MAMMAL,Toque macaque,1,INJURED,Baseline Road near the junction,Colombo 05,MAIN_ROAD,true,VETERINARY_FIRST_AID,CATCH_NET;FIRST_AID_KIT,Anjali Herath,0769900112,,true,2026-12-17T10:05:00,REPORTED,,
+INC-0008,BIRD,Kingfisher,1,TRAPPED,Fishing net in Beira Lake,Colombo 02,WATERWAY,false,WATER_RESCUE,RESCUE_BOAT,Dilshan Jayawardena,0751122334,,true,2026-12-14T16:00:00,COMPLETED,T003,2026-12-14T17:10:00
