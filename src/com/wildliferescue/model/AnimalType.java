@@ -16,7 +16,7 @@ public enum AnimalType {
     }
     public static AnimalType from(String text){
         if (text == null || text.isBlank()){
-            throw new IllegalArgumentException("Animal Type Cannot be empty.");
+            throw new InvalidDataException("Animal Type Cannot be empty.");
         }
         String cleaned = text.trim().toUpperCase();
         for(AnimalType type : values()){
@@ -24,7 +24,7 @@ public enum AnimalType {
                 return type;
             }
         }
-        throw new IllegalArgumentException(
+        throw new InvalidDataException(
                 "Invalid animal type: " + text.trim() +
                         ". Valid types are: BIRD, MAMMAL, REPTILE, AMPHIBIAN, MARINE"
         );

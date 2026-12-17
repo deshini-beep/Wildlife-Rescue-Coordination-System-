@@ -41,24 +41,24 @@ public class RescueIncident implements Comparable<RescueIncident> {
                           String assignedTeamId, LocalDateTime completedAt) {
 
         if (incidentId == null || incidentId.isBlank()) {
-            throw new IllegalArgumentException("Incident ID is required.");
+            throw new InvalidDataException("Incident ID is required.");
         }
         String cleanedId = incidentId.trim().toUpperCase();
         if (!cleanedId.matches("INC-\\d+")) {
-            throw new IllegalArgumentException("Invalid incident ID: '" + incidentId.trim()
+            throw new InvalidDataException("Invalid incident ID: '" + incidentId.trim()
                     + "'. IDs must look like INC-0001.");
         }
         if (animal == null) {
-            throw new IllegalArgumentException("Animal details are required for incident " + cleanedId + ".");
+            throw new InvalidDataException("Animal details are required for incident " + cleanedId + ".");
         }
         if (location == null) {
-            throw new IllegalArgumentException("Location is missing for incident " + cleanedId + ".");
+            throw new InvalidDataException("Location is missing for incident " + cleanedId + ".");
         }
         if (reporter == null) {
-            throw new IllegalArgumentException("Reporter details are required for incident " + cleanedId + ".");
+            throw new InvalidDataException("Reporter details are required for incident " + cleanedId + ".");
         }
         if (reportedAt == null || status == null) {
-            throw new IllegalArgumentException("Report time and status are required for incident "
+            throw new InvalidDataException("Report time and status are required for incident "
                     + cleanedId + ".");
         }
 
@@ -68,11 +68,11 @@ public class RescueIncident implements Comparable<RescueIncident> {
                 || status == IncidentStatus.IN_PROGRESS
                 || status == IncidentStatus.COMPLETED;
         if (needsTeam && !hasTeam) {
-            throw new IllegalArgumentException("Incident " + cleanedId + " is " + status
+            throw new InvalidDataException("Incident " + cleanedId + " is " + status
                     + " but has no assigned team.");
         }
         if (!needsTeam && hasTeam) {
-            throw new IllegalArgumentException("Incident " + cleanedId + " is " + status
+            throw new InvalidDataException("Incident " + cleanedId + " is " + status
                     + " and should not have an assigned team.");
         }
 
@@ -175,7 +175,7 @@ public class RescueIncident implements Comparable<RescueIncident> {
 
     public void assignTeam(String teamId) {
         if (teamId == null || teamId.isBlank()) {
-            throw new IllegalArgumentException("A team ID is required to assign incident " + incidentId + ".");
+            throw new InvalidDataException("A team ID is required to assign incident " + incidentId + ".");
         }
         changeStatus(IncidentStatus.ASSIGNED);
         this.assignedTeamId = teamId.trim().toUpperCase();

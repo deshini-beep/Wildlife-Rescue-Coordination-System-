@@ -23,7 +23,7 @@ public enum RescueSkill {
 
     public static RescueSkill fromString(String text) {
         if (text == null || text.isBlank()) {
-            throw new IllegalArgumentException("Rescue skill cannot be empty.");
+            throw new InvalidDataException("Rescue skill cannot be empty.");
         }
         String cleaned = text.trim().toUpperCase().replace(' ', '_');
         for (RescueSkill skill : values()) {
@@ -31,7 +31,7 @@ public enum RescueSkill {
                 return skill;
             }
         }
-        throw new IllegalArgumentException("Invalid rescue skill: '" + text.trim()
+        throw new InvalidDataException("Invalid rescue skill: '" + text.trim()
                 + "'. Valid skills are: HEIGHT_RESCUE, WATER_RESCUE, CONFINED_SPACE_RESCUE, "
                 + "VENOMOUS_ANIMAL_HANDLING, LARGE_ANIMAL_HANDLING, VETERINARY_FIRST_AID.");
     }

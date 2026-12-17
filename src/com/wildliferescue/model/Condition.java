@@ -23,7 +23,7 @@ public enum Condition {
 
     public static Condition fromString(String text){
         if (text == null || text.isBlank()){
-            throw new IllegalArgumentException("Condition Cannot be empty,");
+            throw new InvalidDataException("Condition Cannot be empty,");
         }
         String cleaned = text.trim().toUpperCase();
         for (Condition condition : values()){
@@ -31,7 +31,7 @@ public enum Condition {
                 return condition;
             }
         }
-        throw new IllegalArgumentException("Invalid condition: '" + text.trim()
+        throw new InvalidDataException("Invalid condition: '" + text.trim()
                 + "'. Valid conditions are: INJURED, TRAPPED, ABANDONED, DISPLACED.");
     }
     @Override

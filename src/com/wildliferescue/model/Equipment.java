@@ -24,7 +24,7 @@ public enum Equipment {
 
     public static Equipment fromString(String text) {
         if (text == null || text.isBlank()) {
-            throw new IllegalArgumentException("Equipment name cannot be empty.");
+            throw new InvalidDataException("Equipment name cannot be empty.");
         }
         String cleaned = text.trim().toUpperCase().replace(' ', '_');
         for (Equipment item : values()) {
@@ -32,7 +32,7 @@ public enum Equipment {
                 return item;
             }
         }
-        throw new IllegalArgumentException("Invalid equipment: '" + text.trim()
+        throw new InvalidDataException("Invalid equipment: '" + text.trim()
                 + "'. Valid equipment is: CLIMBING_GEAR, LADDER, ANIMAL_CARRIER, CATCH_NET, "
                 + "SNAKE_HOOK, RESCUE_BOAT, FIRST_AID_KIT.");
     }

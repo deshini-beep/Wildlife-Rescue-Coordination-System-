@@ -10,11 +10,11 @@ public class RescueCoordinator extends Person {
         super(name, phone, email);
 
         if (coordinatorId == null || coordinatorId.isBlank()) {
-            throw new IllegalArgumentException("Coordinator ID is required.");
+            throw new InvalidDataException("Coordinator ID is required.");
         }
         String cleanedId = coordinatorId.trim().toUpperCase();
         if (!cleanedId.matches("C\\d+")) {
-            throw new IllegalArgumentException("Invalid coordinator ID: '" + coordinatorId.trim()
+            throw new InvalidDataException("Invalid coordinator ID: '" + coordinatorId.trim()
                     + "'. IDs must be the letter C followed by numbers, e.g. C001.");
         }
         this.coordinatorId = cleanedId;

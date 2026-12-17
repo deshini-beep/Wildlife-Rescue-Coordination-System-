@@ -13,10 +13,10 @@ public class Animal {
 
     public Animal(AnimalType type, String species, int count, Condition condition) {
         if (type == null) {
-            throw new IllegalArgumentException("Animal type is required.");
+            throw new InvalidDataException("Animal type is required.");
         }
         if (count < 1 || count > MAX_ANIMAL_COUNT) {
-            throw new IllegalArgumentException("Number of animals must be between 1 and "
+            throw new InvalidDataException("Number of animals must be between 1 and "
                     + MAX_ANIMAL_COUNT + ", but was " + count + ".");
         }
         this.type = type;
@@ -53,7 +53,7 @@ public class Animal {
 
     public void setCondition(Condition condition) {
         if (condition == null) {
-            throw new IllegalArgumentException("Animal condition is required.");
+            throw new InvalidDataException("Animal condition is required.");
         }
         this.condition = condition;
     }

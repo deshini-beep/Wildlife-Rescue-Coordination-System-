@@ -30,7 +30,7 @@ public enum EnvironmentType {
 
     public static EnvironmentType fromString(String text) {
         if (text == null || text.isBlank()) {
-            throw new IllegalArgumentException("Environment type cannot be empty.");
+            throw new InvalidDataException("Environment type cannot be empty.");
         }
         String cleaned = text.trim().toUpperCase().replace(' ', '_');
         for (EnvironmentType environment : values()) {
@@ -38,7 +38,7 @@ public enum EnvironmentType {
                 return environment;
             }
         }
-        throw new IllegalArgumentException("Invalid environment type: '" + text.trim()
+        throw new InvalidDataException("Invalid environment type: '" + text.trim()
                 + "'. Valid types are: MAIN_ROAD, WATERWAY, ROOFTOP, CONSTRUCTION_SITE, "
                 + "DRAIN, RESIDENTIAL, PARK.");
     }

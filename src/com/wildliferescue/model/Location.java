@@ -10,13 +10,13 @@ public class Location {
 
     public Location(String address, String area, EnvironmentType environment) {
         if (address == null || address.isBlank()) {
-            throw new IllegalArgumentException("Location is missing: please describe where the animal is.");
+            throw new InvalidDataException("Location is missing: please describe where the animal is.");
         }
         if (area == null || area.isBlank()) {
-            throw new IllegalArgumentException("Location area is missing: please give the area or district.");
+            throw new InvalidDataException("Location area is missing: please give the area or district.");
         }
         if (environment == null) {
-            throw new IllegalArgumentException("Environment type is required.");
+            throw new InvalidDataException("Environment type is required.");
         }
         this.address = address.trim();
         this.area = area.trim();

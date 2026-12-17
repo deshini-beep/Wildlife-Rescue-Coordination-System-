@@ -1,5 +1,8 @@
 package com.wildliferescue.model;
 
+import com.wildliferescue.exception.InvalidDataException;
+import com.wildliferescue.exception.TeamAssignmentException;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.EnumSet;
@@ -31,28 +34,28 @@ public class RescueTeam {
                       int maxSimultaneousIncidents) {
 
         if (teamId == null || teamId.isBlank()) {
-            throw new IllegalArgumentException("Team ID is required.");
+            throw new InvalidDataException("Team ID is required.");
         }
         String cleanedId = teamId.trim().toUpperCase();
         if (!cleanedId.matches("T\\d+")) {
-            throw new IllegalArgumentException("Invalid team ID: '" + teamId.trim()
+            throw new InvalidDataException("Invalid team ID: '" + teamId.trim()
                     + "'. IDs must be the letter T followed by numbers, e.g. T001.");
         }
         if (teamName == null || teamName.isBlank()) {
-            throw new IllegalArgumentException("Team name is required for team " + cleanedId + ".");
+            throw new InvalidDataException("Team name is required for team " + cleanedId + ".");
         }
         if (baseArea == null || baseArea.isBlank()) {
-            throw new IllegalArgumentException("Base area is required for team " + cleanedId + ".");
+            throw new InvalidDataException("Base area is required for team " + cleanedId + ".");
         }
         if (members == null || members.isEmpty()) {
-            throw new IllegalArgumentException("Team " + cleanedId + " must have at least one member.");
+            throw new InvalidDataException("Team " + cleanedId + " must have at least one member.");
         }
         if (animalTypes == null || animalTypes.isEmpty()) {
-            throw new IllegalArgumentException("Team " + cleanedId
+            throw new InvalidDataException("Team " + cleanedId
                     + " must be able to handle at least one animal type.");
         }
         if (maxSimultaneousIncidents < 1) {
-            throw new IllegalArgumentException("Team " + cleanedId
+            throw new InvalidDataException("Team " + cleanedId
                     + " must be able to handle at least 1 incident at a time.");
         }
 
@@ -172,14 +175,14 @@ public class RescueTeam {
 
     public void assignIncident(String incidentId) {
         if (!status.isOnDuty()) {
-            throw new IllegalStateException("Team " + teamId + " is unavailable and cannot be assigned.");
+            throw new TeamAssignmentException("Team " + teamId + " is unavailable and cannot be assigned.");
         }
         if (!hasCapacity()) {
-            throw new IllegalStateException("Team " + teamId + " is already handling the maximum of "
+            throw new TeamAssignmentException("Team " + teamId + " is already handling the maximum of "
                     + maxSimultaneousIncidents + " incident(s).");
         }
         if (activeIncidentIds.contains(incidentId)) {
-            throw new IllegalStateException("Incident " + incidentId
+            throw new TeamAssignmentException("Incident " + incidentId
                     + " is already assigned to team " + teamId + ".");
         }
         activeIncidentIds.add(incidentId);
@@ -189,7 +192,7 @@ public class RescueTeam {
 
     public void releaseIncident(String incidentId) {
         if (!activeIncidentIds.remove(incidentId)) {
-            throw new IllegalArgumentException("Team " + teamId
+            throw new InvalidDataException("Team " + teamId
                     + " is not working on incident " + incidentId + ".");
         }
         if (activeIncidentIds.isEmpty() && status == TeamStatus.ASSIGNED) {
@@ -202,7 +205,7 @@ public class RescueTeam {
 
     public void markUnavailable() {
         if (!activeIncidentIds.isEmpty()) {
-            throw new IllegalStateException("Team " + teamId + " cannot go off duty while it has "
+            throw new TeamAssignmentException("Team " + teamId + " cannot go off duty while it has "
                     + getCurrentWorkload() + " active incident(s).");
         }
         status = TeamStatus.UNAVAILABLE;

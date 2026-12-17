@@ -11,15 +11,15 @@ public class TeamMember extends Person {
         super(name, phone, email);   // Person checks name, phone and email
 
         if (memberId == null || memberId.isBlank()) {
-            throw new IllegalArgumentException("Team member ID is required.");
+            throw new InvalidDataException("Team member ID is required.");
         }
         String cleanedId = memberId.trim().toUpperCase();
         if (!cleanedId.matches("M\\d+")) {
-            throw new IllegalArgumentException("Invalid team member ID: '" + memberId.trim()
+            throw new InvalidDataException("Invalid team member ID: '" + memberId.trim()
                     + "'. IDs must be the letter M followed by numbers, e.g. M001.");
         }
         if (jobTitle == null || jobTitle.isBlank()) {
-            throw new IllegalArgumentException("Job title is required for team member " + cleanedId + ".");
+            throw new InvalidDataException("Job title is required for team member " + cleanedId + ".");
         }
 
         this.memberId = cleanedId;

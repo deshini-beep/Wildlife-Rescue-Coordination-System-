@@ -24,7 +24,7 @@ public enum TeamStatus {
 
     public static TeamStatus fromString(String text) {
         if (text == null || text.isBlank()) {
-            throw new IllegalArgumentException("Team status cannot be empty.");
+            throw new InvalidDataException("Team status cannot be empty.");
         }
         String cleaned = text.trim().toUpperCase();
         for (TeamStatus status : values()) {
@@ -32,7 +32,7 @@ public enum TeamStatus {
                 return status;
             }
         }
-        throw new IllegalArgumentException("Invalid team status: '" + text.trim()
+        throw new InvalidDataException("Invalid team status: '" + text.trim()
                 + "'. Valid statuses are: AVAILABLE, ASSIGNED, UNAVAILABLE.");
     }
 

@@ -10,22 +10,22 @@ public abstract class Person {
 
     protected Person(String name, String phone, String email) {
         if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("Name is required.");
+            throw new InvalidDataException("Name is required.");
         }
         if (phone == null || phone.isBlank()) {
-            throw new IllegalArgumentException("Phone number is required.");
+            throw new InvalidDataException("Phone number is required.");
         }
         // Remove spaces and dashes, then check: optional + followed by 9-15 digits
         String cleanedPhone = phone.trim().replace(" ", "").replace("-", "");
         if (!cleanedPhone.matches("\\+?\\d{9,15}")) {
-            throw new IllegalArgumentException("Invalid phone number: '" + phone.trim()
+            throw new InvalidDataException("Invalid phone number: '" + phone.trim()
                     + "'. Use 9 to 15 digits, e.g. 0771234567 or +94771234567.");
         }
 
         if (email == null || email.isBlank()) {
             this.email = "";
         } else if (!email.contains("@") || !email.contains(".")) {
-            throw new IllegalArgumentException("Invalid email address: '" + email.trim() + "'.");
+            throw new InvalidDataException("Invalid email address: '" + email.trim() + "'.");
         } else {
             this.email = email.trim();
         }

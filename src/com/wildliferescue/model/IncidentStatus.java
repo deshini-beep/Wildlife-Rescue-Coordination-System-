@@ -32,7 +32,7 @@ public enum IncidentStatus {
 
     public static IncidentStatus fromString(String text) {
         if (text == null || text.isBlank()) {
-            throw new IllegalArgumentException("Incident status cannot be empty.");
+            throw new InvalidDataException("Incident status cannot be empty.");
         }
         String cleaned = text.trim().toUpperCase().replace(' ', '_');
         for (IncidentStatus status : values()) {
@@ -40,7 +40,7 @@ public enum IncidentStatus {
                 return status;
             }
         }
-        throw new IllegalArgumentException("Invalid incident status: '" + text.trim()
+        throw new InvalidDataException("Invalid incident status: '" + text.trim()
                 + "'. Valid statuses are: REPORTED, PENDING_ASSIGNMENT, ASSIGNED, IN_PROGRESS, COMPLETED.");
     }
 

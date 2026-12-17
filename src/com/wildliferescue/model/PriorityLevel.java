@@ -28,7 +28,7 @@ public enum PriorityLevel {
 
     public static PriorityLevel fromScore(int score) {
         if (score < MIN_SCORE || score > MAX_SCORE) {
-            throw new IllegalArgumentException("Invalid priority score: " + score
+            throw new InvalidDataException("Invalid priority score: " + score
                     + ". Score must be between " + MIN_SCORE + " and " + MAX_SCORE + ".");
         }
         // Checked from CRITICAL downwards, so the first match is the highest level reached
@@ -43,7 +43,7 @@ public enum PriorityLevel {
 
     public static PriorityLevel fromString(String text) {
         if (text == null || text.isBlank()) {
-            throw new IllegalArgumentException("Priority level cannot be empty.");
+            throw new InvalidDataException("Priority level cannot be empty.");
         }
         String cleaned = text.trim().toUpperCase();
         for (PriorityLevel level : values()) {
@@ -51,7 +51,7 @@ public enum PriorityLevel {
                 return level;
             }
         }
-        throw new IllegalArgumentException("Invalid priority level: '" + text.trim()
+        throw new InvalidDataException("Invalid priority level: '" + text.trim()
                 + "'. Valid levels are: CRITICAL, HIGH, MEDIUM, LOW.");
     }
 
