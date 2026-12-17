@@ -18,6 +18,7 @@ public final class CsvHelper {
     }
 
 
+    // Reading and writing whole lines
 
     public static List<String> parseLine(String line) {
         List<String> values = new ArrayList<>();
@@ -75,7 +76,6 @@ public final class CsvHelper {
         return cleaned;
     }
 
-
     // Lists inside one value
 
 
@@ -104,8 +104,6 @@ public final class CsvHelper {
 
     // Converting text to numbers, true/false and dates
 
-
-
     public static int parseInt(String text, String fieldName) {
         try {
             return Integer.parseInt(text.trim());
@@ -127,7 +125,6 @@ public final class CsvHelper {
         throw new InvalidDataException("Invalid " + fieldName + ": '" + text
                 + "'. Use true/false or yes/no.");
     }
-
 
     public static LocalDateTime parseDateTime(String text, String fieldName) {
         if (text == null || text.isBlank()) {
